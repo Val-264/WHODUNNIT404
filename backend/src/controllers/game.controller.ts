@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import { GameService } from '../services/game.services';
 import { StartGameDTO } from '../dtos/StartGameDto';
+import { isValidObjectID } from '../utils/validators';
 
 export class GameController {
     public static async getCases(req:Request, res: Response, next: NextFunction): Promise<void> {   
@@ -95,8 +96,8 @@ export class GameController {
             }
 
             if (
-                !gameId || typeof gameId !== 'string' || !gameId.match(/^[0-9a-fA-F]{24}$/) ||
-                !placeId || typeof placeId !== 'string' || !placeId.match(/^[0-9a-fA-F]{24}$/)
+                !gameId || typeof gameId !== 'string' || !isValidObjectID(gameId) ||
+                !placeId || typeof placeId !== 'string' || !isValidObjectID(placeId)
             ) {
                 res.status(400).json({ success: false, message: 'Invalid game ID or place ID' });
                 return;
