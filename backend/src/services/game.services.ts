@@ -3,6 +3,7 @@
 import { Story } from '../models/Story';
 import { Suspect } from '../models/Suspect';
 import { Place } from '../models/Place';
+import { Weapon } from '../models/Weapon';
 import { GameSession} from '../models/GameSession';
 import { CaseListResponseDTO } from '../dtos/CaseListResponseDto';
 import { StartGameDTO } from '../dtos/StartGameDto';
@@ -115,7 +116,6 @@ export class GameService {
                 title: story.title,
                 victimName: story.victim_name,
                 introText: story.intro_text,
-                weaponId: story.fixed_weapon_id,
             },
             createdAt: session.createdAt,
         };
@@ -124,19 +124,21 @@ export class GameService {
     public static async getGameById(gameId: string, playerId: string) {
         const session = await GameSession.findById(gameId)
             .populate('story_id')
-            .populate('suspect_locations.suspect_id', 'suspect_name bio img_url');
+            .populate('suspect_locations.suspect_id', 'suspect_name img_url');
 
         if (!session) {
             throw new Error('GAME_NOT_FOUND');
         }
-
 
         if (session.player_id.toString() !== playerId) {
             throw new Error('FORBIDDEN_ACCESS');
         }
 
         const story = session.story_id as any;
-        const places = await Place.find();
+        const [places, weapons] = await Promise.all([
+            Place.find(),
+            Weapon.find().select('_id weapon_name img_url'),
+        ]);
 
         if (places.length < 9) {
             throw new Error('INSUFFICIENT_GAME_DATA');
@@ -145,16 +147,15 @@ export class GameService {
         const suspectByPlaceMap = new Map<string, any>();
         session.suspect_locations.forEach((assignment: any) => {
             const suspectDoc = assignment.suspect_id;
-            if(assignment.place_id && suspectDoc) {
+            if (assignment.place_id && suspectDoc) {
                 suspectByPlaceMap.set(assignment.place_id.toString(), {
                     id: suspectDoc._id,
                     name: suspectDoc.suspect_name,
-                    bio: suspectDoc.bio, 
                     imgUrl: suspectDoc.img_url,
                 });
             }
         });
-        
+
         const fixedMapLayout = [
             'Teatro',             // Position 1
             'Cantina',            // Position 2
@@ -189,6 +190,11 @@ export class GameService {
             story: story.intro_text,
             context: story.intro_text,
             zones: orderedZones,
+            weapons: weapons.map((w) => ({
+                id: w._id,
+                name: w.weapon_name,
+                imgUrl: w.img_url,
+            })),
         };
     }
 }
