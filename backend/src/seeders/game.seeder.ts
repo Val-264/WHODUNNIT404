@@ -134,7 +134,7 @@ const seedDatabase = async () => {
             { 
                 suspect_name: 'Vania Lancaster',  
                 bio: 'Arquitecta y contratista de obras, respetada y muy reservada. Ha trabajado para casi todos los ricos de la ciudad.',
-                img_url: '../../../frontend/assets/images/suspects/vania-ancaster.png',
+                img_url: '../../../frontend/assets/images/suspects/vania-lancaster.png',
             },
             { 
                 suspect_name: 'Willem O´Brien',  
