@@ -358,7 +358,7 @@ export class GameService {
 
         return {
             id: session.id,
-            stat: session.status,
+            status: session.status,
             completedAt: session.completed_at,
             solution: {
                 suspect: guiltySuspect
