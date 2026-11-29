@@ -9,6 +9,7 @@ import { Dialogue } from '../models/Dialogue';
 import { CaseListResponseDTO } from '../dtos/CaseListResponseDto';
 import { StartGameDTO } from '../dtos/StartGameDto';
 import { AccusationDTO } from '../dtos/AccusationDto';
+import { SaveGameStateDTO } from '../dtos/SaveGameStateDto';
 
 export class GameService {
 
@@ -191,6 +192,8 @@ export class GameService {
             victimName: story.victim_name,
             story: story.intro_text,
             context: story.intro_text,
+            currentPlaceId: session.current_place_id || null,
+            boardState: session.board_state || {},
             zones: orderedZones,
         };
     }
@@ -381,5 +384,47 @@ export class GameService {
                             : null,
             },
         };
+    }
+
+    public static async saveGameState( gameId: string, playerId: string, dto: SaveGameStateDTO) {
+        const session = await GameSession.findById(gameId);
+        
+        if (!session) {
+            throw new Error('GAME_NOT_FOUND');
+        }
+
+        if (session.player_id.toString() !== playerId) {
+            throw new Error('FORBIDDEN_ACCESS');
+        }
+
+        if (session.status !== 'IN_PROGRESS') {
+            throw new Error('GAME_ALREADY_COMPLETED');
+        }
+
+        if (dto.current_place_id !== undefined) {
+            if (dto.current_place_id === null) {
+                session.current_place_id = null;
+            } else {
+                const placeExists = await Place.exists({_id: dto.current_place_id});
+                if (!placeExists) {
+                    throw new Error('PLACE_NOT_FOUND');
+                }
+                session.current_place_id = dto.current_place_id as any;
+            }
+        }
+
+        if (dto.board_state !== undefined) {
+            session.board_state = dto.board_state;
+            session.markModified('board_state');
+        }
+
+        await session.save();
+
+        return {
+            id: session._id,
+            sattus: session.status,
+            currentPlaceId: session.current_place_id || null,
+            boardState: session.board_state || {},
+        }
     }
 }

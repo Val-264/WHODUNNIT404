@@ -17,8 +17,8 @@ export interface IGameSession extends Document {
         weapon_id: Types.ObjectId;
     };
     suspect_locations: ISuspectLocation[];
-    current_place_id?: Types.ObjectId;
-    board_state?: Record<string, any>
+    current_place_id?: Types.ObjectId | null;
+    board_state?: Record<string, any>;
 }
 
 const GameSessionSchema = new Schema<IGameSession>({
