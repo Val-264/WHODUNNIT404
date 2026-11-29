@@ -18,6 +18,7 @@ export interface IGameSession extends Document {
     };
     suspect_locations: ISuspectLocation[];
     current_place_id?: Types.ObjectId;
+    board_state?: Record<string, any>
 }
 
 const GameSessionSchema = new Schema<IGameSession>({
@@ -78,7 +79,12 @@ const GameSessionSchema = new Schema<IGameSession>({
     current_place_id: {
         type: Schema.Types.ObjectId,
         ref: 'Place',
+        default: null,
     },    
+    board_state: {
+        type: Schema.Types.Mixed,
+        default: {},
+    },
 },
 { timestamps: true }
 );
