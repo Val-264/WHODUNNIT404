@@ -23,32 +23,32 @@ const seedDatabase = async () => {
             { 
                 weapon_name: 'Destornillador',
                 description: 'Herramienta punzante con punta de metal',
-                img_url: '/',
+                img_url: '../../../frontend/assets/images/weapons/destornillador.png',
             },
             { 
                 weapon_name: 'Bastón',
                 description: 'Bastón de madera reforzada con punta de metal',
-                img_url: '/',
+                img_url: '../../../frontend/assets/images/weapons/baston.png',
             },
             { 
                 weapon_name: 'Veneno', 
                 description: 'Frasco de vidiro con sustancia tóxica onodora',
-                img_url: '/',
+                img_url: '../../../frontend/assets/images/weapons/veneno.png',
             },
             { 
                 weapon_name: 'Cuchillo' ,
                 description: 'Hoja afilada de acero inoxidable',
-                img_url: '/',
+                img_url: '../../../frontend/assets/images/weapons/cuchillo.png',
             },
             { 
                 weapon_name: 'Roca' ,
                 description: 'Piedra pesadoa con bordes irregulares',
-                img_url: '/',
+                img_url: '../../../frontend/assets/images/weapons/roca.png',
             },
             { 
                 weapon_name: 'Cuerda', 
                 description: 'Cuerda de fibra gruesa y resistente',
-                img_url: '/',
+                img_url: '../../../frontend/assets/images/weapons/cuerda.png',
             },
         ]);
 
