@@ -4,7 +4,8 @@ export interface IStory extends Document{
     title: string,
     victim_name: string,
     fixed_weapon_id: Types.ObjectId,
-    intro_text: string
+    intro_text: string,
+    summary: string
 }
 
 const StorySchema = new Schema<IStory>({
@@ -24,6 +25,10 @@ const StorySchema = new Schema<IStory>({
         type: String,
         required: true
     },
+    summary: {
+        type: String,
+        required: false
+    }
 },
 { collection: 'stories' }
 );
