@@ -1,0 +1,51 @@
+/* Evidence board interaction (US11): dragging, selecting and drop targets */
+
+.card {
+  cursor: grab;
+}
+
+.card:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Card being dragged */
+.card.is-dragging {
+  opacity: 0.6;
+  transform: rotate(-2deg);
+  border-color: #d00000;
+  box-shadow: 0 0 22px rgba(208, 0, 0, 0.55);
+}
+
+/* Card selected with a click */
+.card.is-selected {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.card-hint {
+  margin: 6px 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #f59e0b;
+}
+
+/* With a card selected, every section can receive it */
+.board.has-selection .panel {
+  cursor: pointer;
+}
+
+.board.has-selection .panel:hover,
+.panel:focus-visible {
+  outline: 1px dashed #d00000;
+  outline-offset: -4px;
+}
+
+/* Section under the dragged card */
+.panel.is-over {
+  outline: 2px dashed #d00000;
+  outline-offset: -4px;
+  background-color: #1c0e0e;
+}

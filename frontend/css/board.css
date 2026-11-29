@@ -1,0 +1,294 @@
+/* Evidence board (US10): three sections and the cards inside them */
+
+.board-container {
+  padding: 24px 40px 40px;
+}
+
+.board-container > #loading-state,
+.board-container > #error-state {
+  margin: 60px auto;
+}
+
+/* ---------- Header ---------- */
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.board-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f59e0b;
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: #d00000;
+  }
+}
+
+.board-title {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 3.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.board-subtitle {
+  margin: 4px 0 0;
+  color: #e8c4bd;
+}
+
+.board-back {
+  padding: 12px 20px;
+  border: 1px solid #3a3a3a;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+}
+
+.board-back:hover,
+.board-back:focus-visible {
+  border-color: #d00000;
+}
+
+/* ---------- The three sections ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  --accent: #d00000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - 300px);
+  min-height: 320px;
+  padding: 20px;
+  background-color: #141414;
+}
+
+.panel[data-section="discarded"] {
+  --accent: #e8c4bd;
+}
+
+.panel[data-section="accusation"] {
+  --accent: #f59e0b;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent);
+  background-color: #0d0d0d;
+  h2 {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+}
+
+.panel-count {
+  padding: 3px 8px;
+  background-color: #262626;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e8c4bd;
+}
+
+/* Only the list scrolls, so the headings stay in view */
+.panel-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.panel-list:empty::before {
+  content: attr(data-empty);
+  padding: 22px 12px;
+  border: 1px dashed #3a3a3a;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a8f8d;
+}
+
+.panel-note {
+  margin: 0;
+  padding: 12px;
+  background-color: #0d0d0d;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #9a8f8d;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid #2a2a2a;
+  background-color: #1a1a1a;
+}
+
+.card-thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background-color: #262626;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.6rem;
+  color: #e8c4bd;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.card-body {
+  min-width: 0;
+}
+
+.card-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #3a3a3a;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.card[data-type="suspect"] .card-tag {
+  background-color: #d00000;
+}
+
+.card[data-type="weapon"] .card-tag {
+  background-color: #7a1b1b;
+}
+
+.card-name {
+  margin: 4px 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.panel[data-section="discarded"] .card-name {
+  text-decoration: line-through;
+  color: #9a8f8d;
+}
+
+/* ---------- Accusation slots: one per category ---------- */
+.slot-label {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a8f8d;
+}
+
+.slot-body {
+  position: relative;
+}
+
+.slot-empty {
+  margin: 0;
+  padding: 26px 12px;
+  border: 2px dashed #3a3a3a;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a8f8d;
+}
+
+.slot-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background-color: #262626;
+  color: #e8c4bd;
+  cursor: pointer;
+}
+
+.slot-remove:hover,
+.slot-remove:focus-visible {
+  background-color: #d00000;
+  color: #fff;
+}
+
+/* ---------- Warning (shown by board-move.js when the limit is exceeded) ---------- */
+.board-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #f59e0b;
+  background-color: #2a1d00;
+  font-size: 0.9rem;
+  color: #fde8c0;
+  img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1000px) {
+  .board-container {
+    padding: 16px;
+  }
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    max-height: none;
+  }
+  .board-title {
+    font-size: 2.6rem;
+  }
+}
