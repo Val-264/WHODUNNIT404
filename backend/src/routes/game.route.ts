@@ -14,4 +14,6 @@ router.get('/:gameId/places/:placeId/interview', verifyToken, (req, res, next) =
     GameController.interviewSuspect(req, res, next)
 );
 
+router.post('/:gameId/accuse', verifyToken, (req, res, next) => GameController.accuse(req, res, next));
+
 export default router;
