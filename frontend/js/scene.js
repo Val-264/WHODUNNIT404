@@ -63,8 +63,10 @@ function assetUrl(path) {
   if (/^https?:\/\//.test(path)) return path;
 
   const clean = path
+    .replace(/^(\.{1,2}\/)+/, "")
     .replace(/^\/+/, "")
-    .replace(/^(frontend\/)?assets\//, "")
+    .replace(/^frontend\//, "")
+    .replace(/^assets\//, "")
     .replace(/^images\//, "");
   return `../assets/images/${clean}`;
 }
@@ -92,7 +94,7 @@ function readGame(body) {
   if (index === -1) return null;
 
   const zone = zones[index];
-  const character = zone.character || {};
+  const character = zone.suspect || zone.character || {};
   return {
     caseTitle: data.title,
     zoneNumber: index + 1,
@@ -108,7 +110,7 @@ function readGame(body) {
 function readInterview(body) {
   const data = body.data || body;
   const place = data.place || data.location || {};
-  const character = data.character || data.suspect || {};
+  const character = data.suspect || data.character || {};
   const raw = data.dialogue || data.dialogue_lines || data.lines || [];
   const list = Array.isArray(raw) ? raw : raw.lines || [];
 
@@ -116,7 +118,7 @@ function readInterview(body) {
     placeName: place.name || place.place_name,
     placeImage: place.imageUrl || place.image_url,
     characterName: character.name || character.suspect_name,
-    characterImage: character.imgUrl || character.imageUrl || character.img_url || character.image_url,
+    characterImage: character.imgUrl ||  character.imageUrl ||  character.img_url ||  character.image_url,
     lines: list
       .map((line) => (typeof line === "string" ? line : line && line.text))
       .filter((line) => typeof line === "string" && line.trim() !== ""),
