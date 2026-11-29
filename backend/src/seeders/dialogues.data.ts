@@ -1,5 +1,5 @@
 export const dialogues = {
-  'El ultimo lienzo': { 
+  'El último lienzo': { 
     'James Moriarty': {
       innocent: [
         'Samuel Ratchett tenía demasiados enemigos, detective, pero yo no soy uno de ellos.',
@@ -92,7 +92,7 @@ export const dialogues = {
     },
   },
 
-  'La ultima casa': { 
+  'La última casa': { 
     'James Moriarty': {
       innocent: [
         'La señorita Ridgeway era joven, ambiciosa y poco prudente. Una combinación peligrosa.',

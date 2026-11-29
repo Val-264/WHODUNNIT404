@@ -156,16 +156,18 @@ const seedDatabase = async () => {
         // Insert the three base cases 
         await Story.insertMany([
             {
-                title: 'El ultimo lienzo',
+                title: 'El último lienzo',
                 intro_text:
                 'Samuel Ratchett, comerciante de arte de 60 años, fue hallado a una cuadra de su almacén con una herida punzante profunda de bordes irregulares detrás de la oreja izquierda y fractura craneal. Murió desangrado. Las marcas en sus zapatos indican que lo arrastraron desde el lugar del ataque. No se halló el arma y todas las obras que resguardaba desaparecieron.',
+                summary: 'Desangrado a una cuadra de su almacén, ¿quién arrastró el cuerpo? ¿quién se ha llevado sus obras?',
                 victim_name: 'Samuel Ratchett',
                 fixed_weapon_id: weaponMap.get('Destornillador'),
             },
             {
-                title: 'La ultima casa',
+                title: 'La última casa',
                 intro_text:
                 'Linnet Ridgeway, de 20 años, compraba y remodelaba inmuebles para venderlos. Su cuerpo apareció dentro de un baúl de equipaje en un barco rumbo a Egipto, con signos de forcejeo, un golpe contundente en la sien y una marca alargada y cilíndrica de presión en el cuello. La suciedad de su vestido indica que fue arrastrada hasta el baúl. Su empresa había estafado a varias personas para quedarse con sus casas a bajo precio.',
+                summary: 'En un barco rumbo a Egipto, un baúl guarda un secreto',
                 victim_name: 'Linnet Ridgeway',
                 fixed_weapon_id: weaponMap.get('Bastón'),
             },
@@ -173,6 +175,7 @@ const seedDatabase = async () => {
                 title: 'Fragancia a muerte',
                 intro_text:
                 'Marie Roget, dependienta de perfumería de 22 años, fue hallada a orillas del río, a dos pueblos de su ciudad natal. Su cuerpo tiene múltiples hematomas y marcas en las muñecas, y los labios amoratados. Una carretilla cercana indica que fue transportada y arrojada al agua.',
+                summary: 'Una carretilla, marcas deviolecia y un cuerpo a orillas del río ¿quién lo puso ahí?',
                 victim_name: 'Marie Roget',
                 fixed_weapon_id: weaponMap.get('Veneno'),
             }, 
