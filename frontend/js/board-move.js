@@ -102,6 +102,7 @@
 
   // ---------- Moving a card (AC36) and the limit of the accusation (AC37) ----------
   function move(key, section) {
+    if (Board.locked) return; // the case is closed
     const item = Board.items.find((candidate) => candidate.key === key);
     if (!item || !SECTIONS.includes(section)) return;
     if (Board.sectionOf(key) === section) return;
@@ -190,6 +191,7 @@
 
   // ---------- Click ----------
   boardEl.addEventListener("click", (event) => {
+    if (Board.locked) return;
     const removeButton = event.target.closest("[data-action='remove']");
     if (removeButton) {
       move(removeButton.dataset.key, "investigation");
@@ -208,6 +210,7 @@
 
   // The same with the keyboard: Enter or Space on a card or on a section
   boardEl.addEventListener("keydown", (event) => {
+    if (Board.locked) return;
     if (event.key !== "Enter" && event.key !== " ") return;
     if (event.target.closest("button")) return;
 
@@ -231,7 +234,7 @@
   // Every drawing creates new cards, so they are made draggable again
   document.addEventListener("board:rendered", () => {
     boardEl.querySelectorAll(".card").forEach((card) => {
-      card.draggable = true;
+      card.draggable = !Board.locked;
     });
   });
 

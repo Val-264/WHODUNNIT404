@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../css/case-file.css" />
     <link rel="stylesheet" href="../css/board.css" />
     <link rel="stylesheet" href="../css/board-move.css" />
+    <link rel="stylesheet" href="../css/accuse.css" />
     <title>Tablero de evidencias | Whodunnit404</title>
   </head>
   <body class="page-layout">
@@ -76,6 +77,15 @@
         </div>
 
         <!-- AC34: the three sections of the board -->
+        <!-- Shown when the case is over: the board becomes read-only -->
+        <div class="case-closed" id="case-closed" hidden>
+          <strong id="case-closed-title">Caso cerrado</strong>
+          <span>Expediente lacrado · acceso en modo solo lectura</span>
+          <button type="button" class="verdict-btn" id="verdict-btn" hidden>
+            Ver resultado
+          </button>
+        </div>
+
         <div class="board" id="board">
           <section
             class="panel with-corners"
@@ -144,9 +154,76 @@
               <p class="slot-label">Ranura 03 // Lugar</p>
               <div class="slot-body" data-slot-body="place"></div>
             </div>
+
+            <!-- AC38: enabled only with 1 suspect, 1 weapon and 1 place -->
+            <div class="solve">
+              <button type="button" class="btn-solve" id="solve-btn" disabled>
+                Resolver caso
+              </button>
+              <p class="solve-hint" id="solve-hint"></p>
+            </div>
           </section>
         </div>
       </section>
+
+      <!-- CONFIRMATION: the accusation cannot be changed after it is sent -->
+      <div class="modal-overlay" id="confirm-overlay" hidden>
+        <div
+          class="verdict-panel with-corners"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-title"
+        >
+          <p class="verdict-tag">Advertencia forense</p>
+          <h2 id="confirm-title">¿Presentar la acusación?</h2>
+          <p class="verdict-text">
+            Esta decisión es definitiva: no podrás cambiarla.
+          </p>
+          <div class="verdict-cards" id="confirm-cards"></div>
+          <p class="verdict-error" id="confirm-error" role="alert" hidden></p>
+          <div class="verdict-actions">
+            <button type="button" class="verdict-btn" id="confirm-cancel">
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="verdict-btn is-primary"
+              id="confirm-submit"
+            >
+              Resolver caso
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT: SOLVED or FAILED (AC39) -->
+      <div class="modal-overlay" id="result-overlay" hidden>
+        <div
+          class="verdict-panel verdict-result with-corners"
+          id="result-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="result-title"
+        >
+          <div class="verdict-head">
+            <div>
+              <p class="verdict-tag" id="result-tag"></p>
+              <h2 id="result-title"></h2>
+              <p class="verdict-text" id="result-text"></p>
+            </div>
+            <p class="verdict-stamp" id="result-stamp"></p>
+          </div>
+          <div class="verdict-columns" id="result-columns"></div>
+          <div class="verdict-actions">
+            <button type="button" class="verdict-btn" id="result-board">
+              Ver tablero
+            </button>
+            <a href="menu.html" class="verdict-btn is-primary">
+              Volver al menú
+            </a>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
@@ -163,5 +240,6 @@
     <script src="../js/case-file.js"></script>
     <script src="../js/board.js"></script>
     <script src="../js/board-move.js"></script>
+    <script src="../js/accuse.js"></script>
   </body>
 </html>
