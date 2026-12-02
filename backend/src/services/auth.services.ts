@@ -1,7 +1,8 @@
 import { Player, IPlayer } from '../models/Player';
 import { RegisterPlayerDTO } from '../dtos/RegisterPlayerDto';
 import { LoginPlayerDTO } from '../dtos/LoginPlayerDto';
-import jwt from 'jsonwebtoken';
+import { RevokedToken } from '../models/RevokedToken';
+import jwt, { JwtPayload } from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 
 export class AuthService {
@@ -73,4 +74,18 @@ export class AuthService {
 
     return token;
   }
+
+  public static async logout(token: string): Promise<void> {
+    const decoded = jwt.decode(token) as JwtPayload | null;
+
+    const expiresAt = decoded?.exp
+      ? new Date(decoded.exp * 1000)
+      : new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+    await RevokedToken.updateOne(
+      { token },
+      { $setOnInsert: { token, expiresAt }},
+      { upsert: true }
+    )
+  } 
 }
