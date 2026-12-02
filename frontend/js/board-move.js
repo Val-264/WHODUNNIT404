@@ -30,12 +30,13 @@
     } catch (error) {
       // The board still works if the browser does not allow saving
     }
+    GameState.saveBoard(GAME_URL, gameId, Board.placement);
   }
 
   // Keeps only valid data: known cards, known sections, one per category
   function restore() {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
+      const saved = Board.serverPlacement || JSON.parse(localStorage.getItem(storageKey));
       if (!saved || typeof saved !== "object") return;
 
       const placement = {};
