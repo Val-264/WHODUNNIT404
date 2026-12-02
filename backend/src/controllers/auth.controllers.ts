@@ -120,4 +120,25 @@ export class AuthController {
       next(error);
     }
   }
+
+  public static async logout(req: Request, res: Response, next: NextFunction) {
+    try {
+      const token = req.cookies?.token;
+
+      if (token) {
+        await AuthService.logout(token);
+      }
+
+      res.clearCookie('token', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+      });
+
+      return res.status(200).json({success: true, message: 'Logged out succesfully'});
+
+    } catch (error) {
+      next(error);
+    }
+  }
 }
