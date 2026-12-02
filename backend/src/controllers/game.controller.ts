@@ -146,7 +146,7 @@ export class GameController {
                 return;
             }
 
-            const veredict = await GameService.sumbitAccusation(gameId, playerId, dto!);
+            const veredict = await GameService.submitAccusation(gameId, playerId, dto!);
             res.status(200).json({success: true, data: veredict});
         } catch (error) {
             const err = error as Error;

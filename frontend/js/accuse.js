@@ -265,6 +265,7 @@ their globals: Board, gameId, GAME_URL, SLOT_TYPES, createElement...) */
     confirmError.hidden = true;
 
     try {
+      await GameState.flush(); // saves the last moves before closing the case
       const response = await fetch(`${GAME_URL}/${gameId}/accuse`, {
         method: "POST",
         credentials: "include",

@@ -310,7 +310,7 @@ export class GameService {
         };
     }
 
-    public static async sumbitAccusation( gameId: string, playerId: string, dto:AccusationDTO) {
+    public static async submitAccusation( gameId: string, playerId: string, dto:AccusationDTO) {
         const session = await GameSession.findById(gameId);
 
         if (!session) {
@@ -428,7 +428,7 @@ export class GameService {
 
         return {
             id: session._id,
-            sattus: session.status,
+            status: session.status,
             currentPlaceId: session.current_place_id || null,
             boardState: session.board_state || {},
         }

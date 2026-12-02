@@ -38,6 +38,7 @@ const contentState = document.getElementById("content-state");
 const Board = {
   items: [], // { key, type: "suspect" | "weapon" | "place", name, imageUrl }
   placement: {}, // key -> "investigation" | "discarded" | "accusation"
+  serverPlacement: null, // saved board that the server sends (US13)
   status: "IN_PROGRESS", // of the game: IN_PROGRESS, SOLVED, FAILED
   locked: false, // true when the game is over (US12): no more moves or accusations
   // AC35: everything starts in the Under Investigation section
@@ -138,7 +139,7 @@ function readGameItems(body) {
   // The weapons may come inside the game. If not, they are requested apart
   const weapons = readWeapons(data.weapons || []);
 
-  return { caseTitle: data.title, status: data.status, suspects, places, weapons };
+  return { caseTitle: data.title, status: data.status, boardState: data.boardState, suspects, places, weapons };
 }
 
 function readWeapons(body) {
@@ -273,6 +274,12 @@ async function loadBoard() {
     Board.placement = {};
     Board.status = game.status || "IN_PROGRESS";
     Board.locked = Board.status !== "IN_PROGRESS";
+    const saved = game.boardState || {};
+    const restored = {}; Board.items.forEach((item) => {
+      const id = item.key.slice(item.key.indexOf(":") + 1);
+      if (saved[id]) restored[item.key] = saved[id];
+    });
+    Board.serverPlacement = Object.keys(restored).length > 0 ? restored : null;
     document.getElementById("board-tag").textContent = game.caseTitle || "";
 
     // Lets board-move.js restore a saved board before the first drawing
