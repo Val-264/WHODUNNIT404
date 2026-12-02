@@ -16,4 +16,5 @@ router.get('/:gameId/places/:placeId/interview', verifyToken, (req, res, next) =
 
 router.post('/:gameId/accuse', verifyToken, (req, res, next) => GameController.accuse(req, res, next));
 
+router.patch('/:gameId/state', verifyToken, (req, res, next) => GameController.saveState(req, res, next));
 export default router;

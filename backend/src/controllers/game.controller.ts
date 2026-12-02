@@ -3,6 +3,7 @@ import { GameService } from '../services/game.services';
 import { StartGameDTO } from '../dtos/StartGameDto';
 import { isValidObjectID } from '../utils/validators';
 import { AccusationDTO } from '../dtos/AccusationDto';
+import { SaveGameStateDTO } from '../dtos/SaveGameStateDto';
 
 export class GameController {
     public static async getCases(req:Request, res: Response, next: NextFunction): Promise<void> {   
@@ -145,7 +146,7 @@ export class GameController {
                 return;
             }
 
-            const veredict = await GameService.sumbitAccusation(gameId, playerId, dto!);
+            const veredict = await GameService.submitAccusation(gameId, playerId, dto!);
             res.status(200).json({success: true, data: veredict});
         } catch (error) {
             const err = error as Error;
@@ -176,6 +177,50 @@ export class GameController {
                 return;
             }
             
+            next(error);
+        }
+    }
+
+    public static async saveState(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const playerId = req.user?.id;
+            const { gameId } = req.params;
+
+            if (!playerId) {
+                res.status(401).json({success: false, message: 'Unauthorized'});
+                return;
+            }
+
+            if (!gameId || typeof gameId !== 'string' || !isValidObjectID(gameId)) {
+                res.status(400).json({success: false, message: 'Invalid or missing game ID'});
+                return;
+            }
+
+            const [error, dto] = SaveGameStateDTO.create(req.body);
+            if (error) {
+                res.status(400).json({success: false, message: error});
+                return;
+            }
+
+            const savedState = await GameService.saveGameState(gameId, playerId, dto!);
+            res.status(200).json({success:true, data: savedState});
+        } catch (error) {
+            const err = error as Error;
+            if (err.message === 'GAME_NOT_FOUND' || err.message === 'PLACE_NOT_FOUND') {
+                res.status(404).json({ success: false, message: err.message });
+                return;
+            }
+            if (err.message === 'FORBIDDEN_ACCESS') {
+                res.status(403).json({ success: false, message: 'Access denied to this game session' });
+                return;
+            }
+            if (err.message === 'GAME_ALREADY_COMPLETED') {
+                res.status(409).json({
+                    success: false,
+                    message: 'Cannot modify a completed game session',
+                });
+                return;
+            }
             next(error);
         }
     }
