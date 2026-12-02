@@ -154,6 +154,7 @@ export class GameService {
                 suspectByPlaceMap.set(assignment.place_id.toString(), {
                     id: suspectDoc._id,
                     name: suspectDoc.suspect_name,
+                    bio: suspectDoc.bio,
                     imgUrl: suspectDoc.img_url,
                 });
             }
@@ -354,7 +355,7 @@ export class GameService {
             };
         }
 
-        // If teh answer is wrong, solve the rigth solution names to show it 
+        // If the answer is wrong, solve the rigth solution names to show it 
         const [guiltySuspect, correctWeapon, crimeScene] = await Promise.all([
             Suspect.findById(session.solution.guilty_suspect_id).select('suspect_name img_url'),
             Weapon.findById(session.solution.weapon_id).select('weapon_name img_url'),

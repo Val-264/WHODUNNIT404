@@ -1,0 +1,388 @@
+/* Final accusation (US12): solve button, confirmation, verdict and closed case */
+
+/* ---------- "Resolver caso" button (AC38) ---------- */
+.solve {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.btn-solve {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background-color: #d00000;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(208, 0, 0, 0.5);
+}
+
+.btn-solve:hover:not(:disabled),
+.btn-solve:focus-visible {
+  background-color: #ff1a1a;
+}
+
+.btn-solve:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.btn-solve:disabled {
+  background-color: #262626;
+  color: #6f6664;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.solve-hint {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9a8f8d;
+}
+
+/* ---------- Closed case (AC40) ---------- */
+.case-closed {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+  padding: 14px 20px;
+  border: 1px solid #d00000;
+  background-color: #1c0808;
+  strong {
+    padding: 6px 14px;
+    background-color: #d00000;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  span {
+    flex: 1;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #e8c4bd;
+  }
+}
+
+.board.is-locked .card {
+  cursor: default;
+}
+
+.board.is-locked .panel[data-section="investigation"],
+.board.is-locked .panel[data-section="discarded"] {
+  opacity: 0.55;
+}
+
+.board.is-locked .slot-remove {
+  display: none;
+}
+
+/* ---------- Windows: confirmation and result ---------- */
+.verdict-panel {
+  width: min(1100px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 36px 40px;
+  border-top: 2px solid #d00000;
+  background-color: #141414;
+}
+
+.verdict-tag {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border: 1px solid #f59e0b;
+  background-color: #2a1d00;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f59e0b;
+}
+
+.verdict-panel h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.verdict-text {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  color: #e8c4bd;
+}
+
+.verdict-error {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border: 1px solid #f59e0b;
+  background-color: #2a1d00;
+  color: #fde8c0;
+}
+
+.verdict-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.verdict-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border: 1px solid #3a3a3a;
+  background-color: #1f1f1f;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.verdict-btn:hover:not(:disabled) {
+  border-color: #d00000;
+}
+
+.verdict-btn.is-primary {
+  border-color: #d00000;
+  background-color: #d00000;
+  box-shadow: 0 0 18px rgba(208, 0, 0, 0.45);
+}
+
+.verdict-btn.is-primary:hover:not(:disabled) {
+  background-color: #ff1a1a;
+}
+
+.verdict-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.verdict-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* The case file button of the board uses the same look when it is a banner */
+.case-closed .verdict-btn {
+  padding: 8px 20px;
+  font-size: 1rem;
+}
+
+/* Confirmation: the three accused cards */
+.verdict-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.verdict-card {
+  position: relative;
+  padding: 12px;
+  border-top: 3px solid #d00000;
+  background-color: #0d0d0d;
+  .verdict-thumb {
+    width: 100%;
+    height: 220px;
+    font-size: 4rem;
+  }
+}
+
+.verdict-role {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 3px 10px;
+  background-color: #d00000;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.verdict-thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  background-color: #262626;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.8rem;
+  color: #e8c4bd;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+}
+
+.verdict-name {
+  margin: 10px 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Result */
+.verdict-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.verdict-stamp {
+  flex: none;
+  margin: 0;
+  padding: 10px 24px;
+  border: 3px solid currentColor;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.verdict-result.is-solved .verdict-stamp {
+  color: #f59e0b;
+  background-color: #2a1d00;
+}
+
+.verdict-result.is-failed .verdict-stamp {
+  color: #d00000;
+  border-style: dashed;
+}
+
+.verdict-result.is-solved {
+  border-top-color: #f59e0b;
+}
+
+.verdict-columns {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.verdict-columns.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.verdict-column {
+  padding: 18px;
+  background-color: #0d0d0d;
+  border: 1px solid #2a2a2a;
+}
+
+.verdict-column.is-solution {
+  border-color: #f59e0b;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.18);
+}
+
+.verdict-column-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2a2a2a;
+  h3 {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+}
+
+.verdict-count {
+  padding: 3px 10px;
+  background-color: #262626;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e8c4bd;
+}
+
+.verdict-column.is-solution .verdict-count {
+  background-color: #f59e0b;
+  color: #0d0d0d;
+}
+
+.verdict-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 10px;
+  background-color: #1a1a1a;
+  .verdict-name {
+    margin: 2px 0 0;
+    font-size: 1.5rem;
+  }
+  small {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f59e0b;
+  }
+}
+
+.verdict-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.verdict-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.verdict-mark.is-ok {
+  background-color: #f59e0b;
+  color: #0d0d0d;
+}
+
+.verdict-mark.is-bad {
+  background-color: #7a0000;
+  color: #ff8a80;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1000px) {
+  .verdict-panel {
+    padding: 22px 18px;
+  }
+  .verdict-head {
+    flex-direction: column;
+  }
+  .verdict-cards,
+  .verdict-columns.is-two {
+    grid-template-columns: 1fr;
+  }
+}

@@ -38,6 +38,8 @@ const contentState = document.getElementById("content-state");
 const Board = {
   items: [], // { key, type: "suspect" | "weapon" | "place", name, imageUrl }
   placement: {}, // key -> "investigation" | "discarded" | "accusation"
+  status: "IN_PROGRESS", // of the game: IN_PROGRESS, SOLVED, FAILED
+  locked: false, // true when the game is over (US12): no more moves or accusations
   // AC35: everything starts in the Under Investigation section
   sectionOf(key) {
     return this.placement[key] || "investigation";
@@ -136,7 +138,7 @@ function readGameItems(body) {
   // The weapons may come inside the game. If not, they are requested apart
   const weapons = readWeapons(data.weapons || []);
 
-  return { caseTitle: data.title, suspects, places, weapons };
+  return { caseTitle: data.title, status: data.status, suspects, places, weapons };
 }
 
 function readWeapons(body) {
@@ -206,6 +208,7 @@ function countText(total) {
 }
 
 function render() {
+  document.getElementById("board").classList.toggle("is-locked", Board.locked);
   const lists = { investigation: [], discarded: [] };
   const accusation = {}; // type -> item. The accusation takes one per category
 
@@ -268,6 +271,8 @@ async function loadBoard() {
 
     Board.items = [...game.suspects, ...weapons, ...game.places];
     Board.placement = {};
+    Board.status = game.status || "IN_PROGRESS";
+    Board.locked = Board.status !== "IN_PROGRESS";
     document.getElementById("board-tag").textContent = game.caseTitle || "";
 
     // Lets board-move.js restore a saved board before the first drawing
