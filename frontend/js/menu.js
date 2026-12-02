@@ -184,7 +184,7 @@ function continueCase(item) {
     );
     return;
   }
-  window.location.href = `${MAP_URL}?game=${item.activeGameId}&resume=1`;
+  window.location.href = `${MAP_URL}?game=${item.activeGameId}&resume=1&continue=1`;
 }
 
 function askRestart(item) {

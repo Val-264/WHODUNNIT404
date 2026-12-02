@@ -23,6 +23,7 @@ const DEFAULT_ZONE_NAMES = [
 const params = new URLSearchParams(window.location.search);
 const gameId = params.get("game");
 const isResume = params.get("resume") === "1";
+const isContinue = params.get("continue") === "1"; // "Continuar" from the menu
 
 const loadingState = document.getElementById("loading-state");
 const errorState = document.getElementById("error-state");
@@ -61,6 +62,7 @@ function readGame(body) {
   return {
     caseTitle: data.title,
     zones: data.zones || [], // the 9 zones of the map, in order
+    currentPlaceId: data.currentPlaceId, // where the player left (US13)
   };
 }
 
@@ -119,6 +121,14 @@ async function loadGame() {
 
     const body = await response.json();
     const game = readGame(body);
+    // "Continuar" from the menu: go back to the scene where the player left
+    if (isContinue && game.currentPlaceId) {
+      const query = new URLSearchParams({ game: gameId, place: game.currentPlaceId });
+      window.location.replace(`${SCENE_URL}?${query}`);
+      return;
+    }
+    // On the map the player is not in any scene
+    if (game.currentPlaceId) GameState.saveLocation(GAME_URL, gameId, null);
     // AC26: the map always shows exactly 9 locations
     if (game.zones.length !== ZONES_COUNT) {
       throw new Error("The map needs exactly 9 zones");
