@@ -5,9 +5,11 @@ import { Suspect } from '../models/Suspect';
 import { Place } from '../models/Place';
 import { Weapon } from '../models/Weapon';
 import { GameSession} from '../models/GameSession';
+import { Dialogue } from '../models/Dialogue';
 import { CaseListResponseDTO } from '../dtos/CaseListResponseDto';
 import { StartGameDTO } from '../dtos/StartGameDto';
-import { Dialogue } from '../models/Dialogue';
+import { AccusationDTO } from '../dtos/AccusationDto';
+
 export class GameService {
 
     /*
@@ -151,6 +153,7 @@ export class GameService {
                 suspectByPlaceMap.set(assignment.place_id.toString(), {
                     id: suspectDoc._id,
                     name: suspectDoc.suspect_name,
+                    bio: suspectDoc.bio,
                     imgUrl: suspectDoc.img_url,
                 });
             }
@@ -301,6 +304,88 @@ export class GameService {
                 imgUrl: suspect.img_url,
             },
             dialogue: lines,
+        };
+    }
+
+    public static async sumbitAccusation( gameId: string, playerId: string, dto:AccusationDTO) {
+        const session = await GameSession.findById(gameId);
+
+        if (!session) {
+            throw new Error('GAME_NOT_FOUND');
+        }
+
+        if (session.player_id.toString() !== playerId) {
+            throw new Error('FORBIDDEN_ACCESS');
+        }
+
+        if (session.status !== 'IN_PROGRESS') {
+            throw new Error ('GAME_ALREADY_COMPLETED');
+        }
+
+        // Verify that the 3 IDs are real logs on DB
+        const [suspectExists, weaponExists, placeExists] = await Promise.all([
+            Suspect.exists({ _id:dto.suspect_id }),
+            Weapon.exists({ _id: dto.weapon_id }),
+            Place.exists({ _id: dto.place_id }),
+        ]);
+
+        if (!suspectExists || !weaponExists || !placeExists) {
+            throw new Error('INVALID_ACCUSATION_ENTITIES');
+        }
+
+        const isCorrectSuspect = session.solution.guilty_suspect_id.toString() === dto.suspect_id;
+        const isCorrectweapon = session.solution.weapon_id.toString() === dto.weapon_id;
+        const isCorrectPlace = session.solution.crime_scene_id.toString() === dto.place_id;
+
+        const isSolved = isCorrectSuspect && isCorrectweapon && isCorrectPlace;
+
+        // Is the answer is rigth, send only the status and the date
+        session.status = isSolved ? 'SOLVED' : 'FAILED';
+        session.completed_at = new Date();
+        await session.save();
+
+        if (isSolved) {
+            return {
+                id: session._id,
+                status: session.status,
+                completedAt: session.completed_at,
+            };
+        }
+
+        // If the answer is wrong, solve the rigth solution names to show it 
+        const [guiltySuspect, correctWeapon, crimeScene] = await Promise.all([
+            Suspect.findById(session.solution.guilty_suspect_id).select('suspect_name img_url'),
+            Weapon.findById(session.solution.weapon_id).select('weapon_name img_url'),
+            Place.findById(session.solution.crime_scene_id).select('place_name image_url'),
+        ]);
+
+        return {
+            id: session.id,
+            status: session.status,
+            completedAt: session.completed_at,
+            solution: {
+                suspect: guiltySuspect
+                    ? {
+                        id: guiltySuspect._id,
+                        name: guiltySuspect.suspect_name,
+                        imgUrl: guiltySuspect.img_url,
+                    }
+                    : null,
+                    weapon: correctWeapon   
+                        ? {
+                            id: correctWeapon._id,
+                            name:correctWeapon.weapon_name,
+                            imgUrl: correctWeapon.img_url,
+                        }
+                        : null,
+                        place: crimeScene
+                            ? {
+                                id: crimeScene._id,
+                                name: crimeScene.place_name,
+                                imageUrl: crimeScene.image_url,
+                            }
+                            : null,
+            },
         };
     }
 }

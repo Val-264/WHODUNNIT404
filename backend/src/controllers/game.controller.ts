@@ -1,6 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
 import { GameService } from '../services/game.services';
 import { StartGameDTO } from '../dtos/StartGameDto';
+import { isValidObjectID } from '../utils/validators';
+import { AccusationDTO } from '../dtos/AccusationDto';
 
 export class GameController {
     public static async getCases(req:Request, res: Response, next: NextFunction): Promise<void> {   
@@ -95,8 +97,8 @@ export class GameController {
             }
 
             if (
-                !gameId || typeof gameId !== 'string' || !gameId.match(/^[0-9a-fA-F]{24}$/) ||
-                !placeId || typeof placeId !== 'string' || !placeId.match(/^[0-9a-fA-F]{24}$/)
+                !gameId || typeof gameId !== 'string' || !isValidObjectID(gameId) ||
+                !placeId || typeof placeId !== 'string' || !isValidObjectID(placeId)
             ) {
                 res.status(400).json({ success: false, message: 'Invalid game ID or place ID' });
                 return;
@@ -118,6 +120,62 @@ export class GameController {
                 res.status(500).json({ success: false, message: err.message });
                 return;
             }
+            next(error);
+        }
+    }
+
+    public static async accuse(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const playerId = req.user?.id;
+            const { gameId } = req.params;
+
+            if (!playerId) {
+                res.status(401).json({success:false, message: 'Unauthorized'});
+                return;
+            }
+
+            if (!gameId || typeof gameId !== 'string' || !isValidObjectID(gameId)) {
+                res.status(400).json({success:false, message: 'Invalid or missing game ID'});
+                return;
+            }
+
+            const [error, dto] = AccusationDTO.create(req.body);
+            if (error) {
+                res.status(400).json({success: false, message: error});
+                return;
+            }
+
+            const veredict = await GameService.sumbitAccusation(gameId, playerId, dto!);
+            res.status(200).json({success: true, data: veredict});
+        } catch (error) {
+            const err = error as Error;
+
+           if (err.message === 'GAME_NOT_FOUND') {
+                res.status(404).json({ success: false, message: 'Game session not found' });
+                return;
+            }
+
+            if (err.message === 'FORBIDDEN_ACCESS') {
+                res.status(403).json({ success: false, message: 'Access denied to this game session' });
+                return;
+            }
+
+            if (err.message === 'GAME_ALREADY_COMPLETED') {
+                res.status(409).json({
+                    success: false,
+                    message: 'This game session has already been completed',
+                });
+                return;
+            }
+
+            if (err.message === 'INVALID_ACCUSATION_ENTITIES') {
+                res.status(400).json({
+                    success: false,
+                    message: 'Suspect, weapon, or place does not exist',
+                });
+                return;
+            }
+            
             next(error);
         }
     }
