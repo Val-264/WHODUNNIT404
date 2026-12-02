@@ -246,6 +246,7 @@ async function loadScene() {
     lines = interview ? interview.lines : [];
     current = 0;
     renderScene(scene);
+    GameState.saveLocation(GAME_URL, gameId, placeId);
     showState("content");
     nextBtn.focus();
 
