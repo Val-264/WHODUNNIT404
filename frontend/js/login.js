@@ -48,7 +48,7 @@ async function checkSession() {
   try {
     const response = await fetch(SESSION_URL, { credentials: "include" });
     if (response.ok) {
-      window.location.href = MENU_URL;
+      window.location.replace(MENU_URL);
     }
   } catch (error) {
     // Backend is off: stay on the login page
@@ -109,7 +109,7 @@ form.addEventListener("submit", async (event) => {
 
     if (response.ok) {
       // AC07: session started, go to the menu
-      window.location.href = MENU_URL;
+      window.location.replace(MENU_URL);
       return;
     }
 
