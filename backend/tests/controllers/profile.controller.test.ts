@@ -56,6 +56,6 @@ describe ('ProfileController testing', ()=> {
             await ProfileController.getProfile(req as Request, res as Response, next);
 
             expect(next).toHaveBeenCalledWith(dbError);
-        })
+        });
     });
 })

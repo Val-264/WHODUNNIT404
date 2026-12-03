@@ -223,12 +223,30 @@ describe ('AuthController testing', ()=> {
         });
     });
 
-    /*describe('getProfile test', ()=> {
+    describe('getProfile test', ()=> {
+        it('should return 200 with req.user', async ()=> {
+            req.user = {_id: '6b0ef2f40a266ac620077cdb', username: 'testUser'} as any;
 
+            await AuthController.getProfile(req as Request, res as Response, next);
+
+            expect(res.status).toHaveBeenCalledWith(200);
+            expect(res.json).toHaveBeenCalledWith({success: true, user: req.user});
+        });
     });
 
     describe('logout test', ()=> {
+        it('should revoke token, clear cookie and return 200', async ()=> {
+            req.cookies = {token: 'active.jwt.token'};
+            vi.spyOn(AuthService, 'logout').mockResolvedValue(undefined);
 
-    });*/
+            await AuthController.logout(req as Request, res as Response, next);
+
+            expect(AuthService.logout).toHaveBeenCalledWith('active.jwt.token');
+            expect(res.clearCookie).toHaveBeenCalledWith('token', expect.objectContaining({ httpOnly: true }))
+            expect(res.status).toHaveBeenCalledWith(200);
+            expect(res.json).toHaveBeenCalledWith({success: true, message: 'Logged out succesfully'});
+
+        })
+    });
 })
 
