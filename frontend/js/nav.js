@@ -1,9 +1,15 @@
-// "Evidencias" link of the navbar: the board needs the current game in the URL
+
+// Navbar links that need the current game in the URL: "Evidencias" and "Sospechosos"
 (() => {
   const gameId = new URLSearchParams(window.location.search).get("game");
-  const link = document.getElementById("nav-board");
+  if (!gameId) return;
 
-  if (link && gameId) {
-    link.href = `board.html?${new URLSearchParams({ game: gameId })}`;
-  }
+  const query = new URLSearchParams({ game: gameId });
+  [
+    ["nav-board", "board.html"],
+    ["nav-suspects", "suspects.html"],
+  ].forEach(([id, page]) => {
+    const link = document.getElementById(id);
+    if (link) link.href = `${page}?${query}`;
+  });
 })();

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/case-file.css" />
+    <link rel="stylesheet" href="../css/suspects.css" />
+    <script src="../js/auth.js"></script>
+    <title>Sospechosos | Whodunnit404</title>
+  </head>
+  <body class="page-layout">
+    <header class="navbar">
+      <div class="navbar-left">
+        <div class="logo-circle">
+          <img src="../assets/icons/search.svg" alt="" />
+        </div>
+        <span class="navbar-title">WHODUNNIT<span>404</span></span>
+        <nav class="navbar-links">
+          <a href="menu.html">Expedientes</a>
+          <a href="#" id="nav-board">Evidencias</a>
+          <a href="#" id="nav-suspects" class="active">Sospechosos</a>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <span class="user-chip" id="user-chip"></span>
+        <a href="profile.html">Mi perfil</a>
+        <button type="button" class="btn-logout">Cerrar sesión</button>
+        <div class="avatar-circle">
+          <img src="../assets/icons/person.svg" alt="" />
+        </div>
+      </div>
+    </header>
+
+    <main class="suspects-container">
+      <!-- LOADING -->
+      <section id="loading-state">
+        <p class="loading-banner">
+          <span class="spinner"></span>
+          Cargando sospechosos...
+        </p>
+      </section>
+
+      <!-- ERROR -->
+      <section id="error-state" class="state-card with-corners" hidden>
+        <img src="../assets/icons/warning.svg" alt="" class="state-icon" />
+        <h2 id="error-title">No pudimos cargar los sospechosos</h2>
+        <p id="error-text">
+          El servidor no responde o la partida ya no está disponible.
+        </p>
+        <button type="button" class="btn-primary" id="retry-btn">
+          Reintentar
+        </button>
+        <a href="menu.html" class="link-back">Volver al menú</a>
+      </section>
+
+      <!-- CONTENT -->
+      <section id="content-state" hidden>
+        <div class="suspects-header">
+          <div>
+            <p class="suspects-tag" id="suspects-tag"></p>
+            <h1 class="suspects-title">Sospechosos</h1>
+            <p class="suspects-subtitle">
+              Conoce a las personas involucradas en el caso
+            </p>
+          </div>
+          <a href="map.html" class="suspects-back" id="back-link">
+            ← Volver al mapa
+          </a>
+        </div>
+
+        <div class="suspects-layout">
+          <section aria-labelledby="suspects-label">
+            <header class="suspects-bar">
+              <h2 id="suspects-label">Individuos involucrados</h2>
+              <span class="suspects-count" id="suspects-count"></span>
+            </header>
+            <div class="suspects-grid" id="suspects-grid"></div>
+            <p class="suspects-empty" id="suspects-empty" hidden>
+              Este caso no tiene sospechosos disponibles.
+            </p>
+          </section>
+
+          <aside class="suspect-detail with-corners" aria-live="polite">
+            <div class="detail-portrait" id="detail-portrait"></div>
+            <div class="detail-body">
+              <p class="detail-role">Sospechoso</p>
+              <h2 class="detail-name" id="detail-name"></h2>
+              <p class="detail-label">// Biografía</p>
+              <p class="detail-bio" id="detail-bio"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Sistema clasificado // Whodunnit404</strong>
+        División forense digital
+      </div>
+      <div>
+        Acceso restringido a terminal
+        <span>Estado: conexión cifrada</span>
+      </div>
+    </footer>
+
+    <script src="../js/case-file.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/suspects.js"></script>
+  </body>
+</html>
