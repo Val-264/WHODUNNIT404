@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, expectTypeOf } from 'vitest';
+import { describe, it, expect, vi, beforeEach} from 'vitest';
 import { AuthController } from '../../src/controllers/auth.controllers';
 import type { Request, Response, NextFunction } from 'express';
 import { RegisterPlayerDTO } from '../../src/dtos/RegisterPlayerDto';

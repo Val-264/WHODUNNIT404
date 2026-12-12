@@ -6,7 +6,7 @@ import { LoginPlayerDTO } from '../dtos/LoginPlayerDto';
 export class AuthController {
   public static async registerPlayer(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      // Validate and sanitize the body using the DTO 
+      // Validate and sanitize the body using the DTO
       const dto = RegisterPlayerDTO.create(req.body);
 
       const player = await AuthService.register(dto);
@@ -30,7 +30,7 @@ export class AuthController {
         return;
       }
 
-      // If error originates for bad body sintaxys 
+      // If error originates for bad body sintaxys
       const spected_data = ['username', 'email', 'password', 'confirmPassword'];
       const missed_data = spected_data.filter(campo => !(campo in req.body));
 
@@ -82,11 +82,11 @@ export class AuthController {
       }
 
       const token = await AuthService.login(loginDto!);
-      
-      // Attach HTTP-Only cookie 
+
+      // Attach HTTP-Only cookie
       res.cookie('token', token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production', 
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         maxAge: 24 * 60 * 60 * 1000 // Expires on 1 day
       });
