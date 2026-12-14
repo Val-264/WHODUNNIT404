@@ -154,9 +154,51 @@ describe ('AuthController testing', ()=> {
             expect(res.status).toHaveBeenCalledWith(400);
             expect(res.json).toHaveBeenCalledWith({message: 'The following mandatory fields are missing: confirmPassword',});
         });
+
+        it('should return 400 when DTO throws validation error even with all fields present', async () => {
+            req.body = {
+                username: 'testUser',
+                email: 'testUser@gmail.com',
+                password: 'Password1234',
+                confirmPassword: 'DifferentPassword1234',
+            };
+            vi.spyOn(RegisterPlayerDTO, 'create').mockImplementation(() => {
+                throw new Error('Password do not match');
+            });
+
+            await AuthController.registerPlayer(req as Request, res as Response, next);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.json).toHaveBeenCalledWith({ success: false, error: 'Password do not match' });
+        });
+
+        it('should call next(error) on unexpected errors in registerPlayer', async () => {
+            req.body = {
+                username: 'testUser',
+                email: 'testUser@gmail.com',
+                password: 'Password1234',
+                confirmPassword: 'Password1234',
+            };
+            const unexpectedError = new Error('Unexpected DB crash');
+            vi.spyOn(RegisterPlayerDTO, 'create').mockReturnValue(req.body as any);
+            vi.spyOn(AuthService, 'register').mockRejectedValue(unexpectedError);
+
+            await AuthController.registerPlayer(req as Request, res as Response, next);
+
+            expect(next).toHaveBeenCalledWith(unexpectedError);
+        });
     });
 
     describe('login player test', ()=> {
+        it('should return 400 when req.body is missing or not an object', async () => {
+            req.body = undefined;
+
+            await AuthController.login(req as Request, res as Response, next);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.json).toHaveBeenCalledWith({ success: false, message: 'Player credentials are required' });
+        });
+
         it ('should reuturn 400 when all fields are missing', async ()=> {
             req.body = {};
 
@@ -187,6 +229,16 @@ describe ('AuthController testing', ()=> {
 
             expect(res.status).toHaveBeenCalledWith(400);
             expect(res.json).toHaveBeenCalledWith({ success: false, message: 'The following mandatory fields are missing: password',});
+        });
+
+        it('should return 400 when LoginPlayerDTO returns a validation error', async () => {
+            req.body = { identifier: '   ', password: 'Password1234' };
+            vi.spyOn(LoginPlayerDTO, 'create').mockReturnValue(['Invalid credentials', undefined]);
+
+            await AuthController.login(req as Request, res as Response, next);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.json).toHaveBeenCalledWith({ success: false, message: 'Invalid credentials' });
         });
 
         it('should set httpOnly and return 200 when on valid login', async ()=> {
@@ -221,6 +273,17 @@ describe ('AuthController testing', ()=> {
             expect(res.status).toHaveBeenCalledWith(401);
             expect(res.json).toHaveBeenCalledWith({ success: false, message: 'Invalid credentials' })
         });
+
+        it('should call next(error) on unexpected errors in login', async () => {
+            req.body = { identifier: 'testUser', password: 'Password1234' };
+            const unexpectedError = new Error('Unexpected login error');
+            vi.spyOn(LoginPlayerDTO, 'create').mockReturnValue([undefined, req.body as any]);
+            vi.spyOn(AuthService, 'login').mockRejectedValue(unexpectedError);
+
+            await AuthController.login(req as Request, res as Response, next);
+
+            expect(next).toHaveBeenCalledWith(unexpectedError);
+        });
     });
 
     describe('getProfile test', ()=> {
@@ -246,7 +309,28 @@ describe ('AuthController testing', ()=> {
             expect(res.status).toHaveBeenCalledWith(200);
             expect(res.json).toHaveBeenCalledWith({success: true, message: 'Logged out succesfully'});
 
-        })
+        });
+
+        it('should clear cookie and return 200 even when no token cookie is present', async () => {
+            req.cookies = {};
+            const logoutSpy = vi.spyOn(AuthService, 'logout');
+
+            await AuthController.logout(req as Request, res as Response, next);
+
+            expect(logoutSpy).not.toHaveBeenCalled();
+            expect(res.clearCookie).toHaveBeenCalled();
+            expect(res.status).toHaveBeenCalledWith(200);
+        });
+
+        it('should call next(error) on unexpected errors in logout', async () => {
+            req.cookies = { token: 'active.jwt.token' };
+            const unexpectedError = new Error('Unexpected logout error');
+            vi.spyOn(AuthService, 'logout').mockRejectedValue(unexpectedError);
+
+            await AuthController.logout(req as Request, res as Response, next);
+
+            expect(next).toHaveBeenCalledWith(unexpectedError);
+        });
     });
 })
 
