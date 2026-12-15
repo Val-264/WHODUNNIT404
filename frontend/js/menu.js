@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:3000/api";
+const API_URL = "https://whodunnit404.onrender.com:3000/api";
 const CASES_URL = `${API_URL}/games/cases`;
 const PROFILE_URL = `${API_URL}/profile`;
 const LOGIN_URL = "login.html";
