@@ -20,6 +20,10 @@ export class Server {
 
   public async start () {
     await connectDB();
+
+    // Necessary for Render/reverse proxies so secure cookies work over HTTPS
+    this.server.set("trust proxy", 1);
+
     this.server.use(
       cors({
         origin: process.env.CLIENT_URL || "http://127.0.0.1:5500",
