@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/pages/login.html" }
+    { "source": "/", "destination": "/pages/login.html" },
+    { "source": "/:page.html", "destination": "/pages/:page.html" }
   ]
 }
