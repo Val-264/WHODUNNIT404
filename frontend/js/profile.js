@@ -1,4 +1,4 @@
-const API_URL = "https://whodunnit404.onrender.com:3000/api/profile";
+const API_URL = "https://whodunnit404.onrender.com/api/profile";
 const LOGIN_URL = "login.html";
  
 const BADGES = {

@@ -1,7 +1,7 @@
 // Session of the player (US15): logout (AC54) and access guard (AC55).
 // Load it in the <head> of every protected page, before the other scripts
 const Auth = (() => {
-  const AUTH_URL = "https://whodunnit404.onrender.com:3000/api/auth";
+  const AUTH_URL = "https://whodunnit404.onrender.com/api/auth";
   const LOGIN_URL = "login.html";
   const STORAGE_PREFIX = "whodunnit404:"; // saved boards and verdicts
   const PENDING_CLASS = "auth-pending";

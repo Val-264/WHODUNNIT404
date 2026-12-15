@@ -1,4 +1,4 @@
-const API_URL = "https://whodunnit404.onrender.com:3000/api";
+const API_URL = "https://whodunnit404.onrender.com/api";
 const LOGIN_URL = "login.html";
 const MENU_URL = "menu.html";
 const SCENE_URL = "scene.html";

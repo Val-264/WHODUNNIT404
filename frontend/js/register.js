@@ -1,4 +1,4 @@
-const API_URL = "https://whodunnit404.onrender.com:3000/api/auth/register";
+const API_URL = "https://whodunnit404.onrender.com/api/auth/register";
 const MENU_URL = "menu.html";
 
 // Same rules as RegisterPlayerDTO in the backend
